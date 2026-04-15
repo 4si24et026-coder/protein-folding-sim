@@ -1,0 +1,245 @@
+/* ── Design Tokens ── */
+:root {
+    --bg: #08080c;
+    --panel: rgba(14, 14, 20, 0.85);
+    --border: rgba(255,255,255,0.08);
+    --text: #eeeef4;
+    --muted: #6e6e82;
+    --blue: #00E5FF;
+    --orange: #FF6B00;
+    --green: #33ff99;
+    --danger: #ff3366;
+}
+
+/* ── Reset ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    height: 100vh;
+    display: flex;
+    overflow: hidden;
+}
+
+/* ── 3D Viewport ── */
+#viewerContainer {
+    flex: 1;
+    height: 100%;
+    position: relative;
+    background: radial-gradient(ellipse at 50% 50%, #12121a 0%, #06060a 100%);
+}
+
+/* ── Transition Curtain (sits OVER canvas, never hides it from DOM) ── */
+#curtain {
+    position: fixed;
+    inset: 0;
+    background: #08080c;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 50;
+}
+
+/* ── Side Panel ── */
+.panel {
+    width: 360px;
+    height: 100%;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    background: var(--panel);
+    border-left: 1px solid var(--border);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    overflow-y: auto;
+    z-index: 60;
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+}
+.panel-header h2 { font-size: 1.1rem; font-weight: 600; }
+
+.status-badge {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 0.8rem; font-weight: 600; color: var(--green);
+}
+.dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 8px var(--green);
+    animation: blink 2s infinite;
+}
+@keyframes blink {
+    0%,100% { opacity: 1; }
+    50% { opacity: 0.4; }
+}
+
+/* ── Buttons ── */
+.btn {
+    width: 100%;
+    padding: 16px;
+    border: 2px solid;
+    border-radius: 10px;
+    background: transparent;
+    font-family: inherit;
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.25s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+.btn small { font-size: 0.72rem; font-weight: 400; opacity: 0.7; }
+.btn:hover { transform: translateY(-2px); }
+
+.btn-blue  { color: var(--blue);   border-color: var(--blue); }
+.btn-blue:hover  { background: rgba(0,229,255,0.08); box-shadow: 0 0 20px rgba(0,229,255,0.15); }
+
+.btn-green { color: var(--green);  border-color: var(--green); }
+.btn-green:hover { background: rgba(51,255,153,0.08); box-shadow: 0 0 20px rgba(51,255,153,0.15); }
+
+.btn-orange{ color: var(--orange); border-color: var(--orange); }
+.btn-orange:hover{ background: rgba(255,107,0,0.08); box-shadow: 0 0 20px rgba(255,107,0,0.15); }
+
+.btn-water { color: #5599ff; border-color: #5599ff; }
+.btn-water:hover { background: rgba(85,153,255,0.08); box-shadow: 0 0 20px rgba(85,153,255,0.2); }
+
+/* ── Divider ── */
+.divider {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 2.5px;
+    color: var(--muted);
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    font-weight: 600;
+}
+
+/* ── Water Background on 3D Viewport ── */
+#viewerContainer {
+    transition: background 1.5s ease;
+}
+#viewerContainer.water-active {
+    background: radial-gradient(ellipse at 50% 50%, #0a1a35 0%, #061228 50%, #030a18 100%);
+}
+
+/* ── Sliders ── */
+.slider-block { display: flex; flex-direction: column; gap: 6px; }
+.slider-block label {
+    font-size: 0.78rem; color: var(--muted);
+    text-transform: uppercase; letter-spacing: 1px; font-weight: 600;
+}
+.slider-block label strong { color: var(--text); }
+
+.range {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 100%; height: 5px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 4px;
+    outline: none;
+}
+/* Webkit (Chrome/Edge/Safari) */
+.range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.15s ease;
+}
+.range::-webkit-slider-thumb:hover { transform: scale(1.3); }
+.range-temp::-webkit-slider-thumb { background: var(--orange); box-shadow: 0 0 10px var(--orange); }
+.range-ph::-webkit-slider-thumb   { background: var(--blue);   box-shadow: 0 0 10px var(--blue); }
+
+/* Firefox */
+.range::-moz-range-thumb {
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+}
+.range-temp::-moz-range-thumb { background: var(--orange); box-shadow: 0 0 10px var(--orange); }
+.range-ph::-moz-range-thumb   { background: var(--blue);   box-shadow: 0 0 10px var(--blue); }
+.range::-moz-range-track {
+    background: rgba(255,255,255,0.1);
+    border: none; height: 5px; border-radius: 4px;
+}
+
+.range-labels {
+    display: flex; justify-content: space-between;
+    font-size: 0.65rem; color: var(--muted);
+}
+
+/* ── Log Console ── */
+.log {
+    margin-top: auto;
+    height: 130px;
+    background: rgba(0,0,0,0.4);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 0.75rem;
+    font-family: 'Courier New', monospace;
+    color: var(--muted);
+    overflow-y: auto;
+}
+.log-line {
+    padding: 3px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.03);
+}
+.log-line:last-child { border-bottom: none; }
+
+/* ── Water Environment Overlay ── */
+#waterOverlay {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 4;
+    opacity: 0;
+    transition: opacity 1.2s ease;
+    /* Soft blue radial glow simulating aqueous environment */
+    background: radial-gradient(
+        ellipse at 50% 50%,
+        rgba(0, 120, 200, 0.12) 0%,
+        rgba(0, 60, 140, 0.06) 40%,
+        transparent 70%
+    );
+}
+#waterOverlay.active {
+    opacity: 1;
+}
+
+/* Floating out-of-focus water molecule particles */
+.water-particle {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(0, 180, 255, 0.35);
+    box-shadow: 0 0 18px 6px rgba(0, 180, 255, 0.15);
+    filter: blur(3px);
+    animation: waterDrift 8s ease-in-out infinite;
+    animation-delay: var(--delay);
+}
+
+@keyframes waterDrift {
+    0%   { transform: translate(0, 0)     scale(1);   opacity: 0.3; }
+    25%  { transform: translate(12px, -18px) scale(1.3); opacity: 0.6; }
+    50%  { transform: translate(-8px, -30px) scale(0.9); opacity: 0.4; }
+    75%  { transform: translate(15px, -12px) scale(1.2); opacity: 0.55; }
+    100% { transform: translate(0, 0)     scale(1);   opacity: 0.3; }
+}
